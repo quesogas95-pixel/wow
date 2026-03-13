@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Yamixx</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: white;
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqbVL_dTH3q4RAp9SM7mos0dLkSRP7xdkOCa2W0YjebQ&s=10");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  padding-bottom: 120px;
+}
+
+header {
+  background: rgba(0,0,0,0.7);
+  padding: 25px;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.page { display: none; padding: 20px; }
+.page.active { display: block; }
+
+.game {
+  width: 90%;
+  max-width: 350px;
+  margin: 30px auto;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 20px black;
+  background: #111;
+}
+
+.game img { width: 100%; display: block; }
+.game h3 { margin: 0; padding: 10px; background: #333; }
+
+.btn {
+  display: block;
+  background: #00ff88;
+  color: black;
+  padding: 15px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.btn-gofile { background: #00d4ff; }
+
+.req-btn {
+  display: block;
+  background: #0080ff;
+  color: white;
+  padding: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.requisitos {
+  display: none;
+  padding: 15px;
+  background: #222;
+  text-align: left;
+  font-size: 14px;
+}
+
+footer {
+  background: rgba(0,0,0,0.8);
+  padding: 30px;
+  margin-top: 50px;
+  border-top: 1px solid #444;
+}
+
+.social-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.social-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid white;
+  object-fit: cover;
+}
+
+.social-link {
+  display: inline-block;
+  padding: 10px 15px;
+  border-radius: 5px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: rgba(0, 20, 20, 0.95);
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 0;
+  border-top: 2px solid #00ff88;
+  z-index: 100;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: #888;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nav-item.active { color: #00ff88; }
+</style>
+
+<script>
+function toggleReq(id) {
+  var x = document.getElementById(id);
+  x.style.display = (x.style.display === "block") ? "none" : "block";
+}
+
+function openTab(tabName, elmnt) {
+  var i, page, navlinks;
+  page = document.getElementsByClassName("page");
+  for (i = 0; i < page.length; i++) { page[i].classList.remove("active"); }
+  navlinks = document.getElementsByClassName("nav-item");
+  for (i = 0; i < navlinks.length; i++) { navlinks[i].classList.remove("active"); }
+  document.getElementById(tabName).classList.add("active");
+  elmnt.classList.add("active");
+  window.scrollTo(0,0);
+}
+</script>
+
+</head>
+<body>
+
+<header>Yamixx</header>
+
+<div id="PC" class="page active">
+  <div class="game">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKMfOkw2Zs_2SUFi4vnYKVlm0k9z9ulnQfqp_8lhtK_Q&s=10">
+    <h3>GTA IV</h3>
+    <a class="btn" href="#" target="_blank">Cargar (Mediafire)</a>
+    <a class="btn btn-gofile" href="https://gofile.io/d/OoUXDP" target="_blank">Cargar (Gofile)</a>
+    <div class="req-btn" onclick="toggleReq('req-gta4')">Requisitos mínimos</div>
+    <div class="requisitos" id="req-gta4">
+        <b>Requisitos:</b> Win XP/Vista, Core 2 Duo, 1.5GB RAM.
+    </div>
+  </div>
+
+  <div class="game">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJeuIOfHb6gNC8AxCv_7vWdJW-JNOorpI08ms7g2Yq5Q&s=10">
+    <h3>Geometry Dash</h3>
+    <a class="btn" href="https://www.mediafire.com/file/p5jkzojm0qgzsbz/GeometryDash_2.2081.zip/file" target="_blank">Cargar (Mediafire)</a>
+    <a class="btn btn-gofile" href="https://gofile.io/d/03Ywin" target="_blank">Cargar (Gofile)</a>
+    <div class="req-btn" onclick="toggleReq('req-gd')">Requisitos mínimos</div>
+    <div class="requisitos" id="req-gd">
+        <b>Requisitos:</b> Win XP/7/10, 512MB RAM.
+    </div>
+  </div>
+
+  <div class="game">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZUWv33EsTFYSSmAC6X2GGRKHLuExUl-jBK0i3RaaHHQ&s=10">
+    <h3>GTA San Andreas (PC)</h3>
+    <a class="btn" href="https://www.mediafire.com/file/kjoj8yxjdr0lgh6/GTASA2025.1.01.gamezfull.com.rar/file?dkey=v05jxl7odbh&r=589" target="_blank">Cargar (Mediafire)</a>
+    <div class="req-btn" onclick="toggleReq('req-gtasapc')">Requisitos mínimos</div>
+    <div class="requisitos" id="req-gtasapc">
+        <b>Requisitos:</b> Pentium III/Athlon 1GHz, 256MB RAM, 64MB Video.
+    </div>
+  </div>
+</div>
+
+<div id="ANDROID" class="page">
+  <div class="game">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZUWv33EsTFYSSmAC6X2GGRKHLuExUl-jBK0i3RaaHHQ&s=10">
+    <h3>GTA San Andreas (Android)</h3>
+    <a class="btn" href="https://www.mediafire.com/file/666rv1e3dua1ifn/GTA_SA_V2.10_Por_DestruckNov.zip/file" target="_blank">Cargar (Mediafire)</a>
+    <div class="req-btn" onclick="toggleReq('req-gtasaand')">Requisitos mínimos</div>
+    <div class="requisitos" id="req-gtasaand">
+        <b>Requisitos:</b> Android 7.0+, 2GB RAM, 2.5GB espacio.
+    </div>
+  </div>
+</div>
+
+<footer>
+  <h3>¡Seguime en mis redes!</h3>
+  <div class="social-container">
+    <div style="text-align:center;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT20c0xuqIZApunuKIYLzvjvD6Zf13HiV-JLSkErhccLg&s=10" class="social-img"><br>
+      <a href="https://www.youtube.com/@LowEndYamix" class="social-link" style="background: #ff0000;">YouTube</a>
+    </div>
+    <div style="text-align:center;">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNEj8sr87LQeZ2f67CZycpHWyX5xHjA58BVysP8EV5-g&s=10" class="social-img"><br>
+      <a href="https://discord.gg/wNyFynrkR7" class="social-link" style="background: #5865F2;">Discord</a>
+    </div>
+  </div>
+</footer>
+
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="openTab('PC', this)">Juegos PC</button>
+  <button class="nav-item" onclick="openTab('ANDROID', this)">Celulares</button>
+</div>
+
+</body>
+</html>
